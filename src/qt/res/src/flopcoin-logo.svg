@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Flopcoin palm coin">
+  <title>Flopcoin</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1020"/>
+      <stop offset="0.62" stop-color="#1B1240"/>
+      <stop offset="1" stop-color="#3A1456"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB547"/>
+      <stop offset="0.55" stop-color="#FF5E7E"/>
+      <stop offset="1" stop-color="#C13DFF"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2EE6D6"/>
+      <stop offset="1" stop-color="#8A5CFF"/>
+    </linearGradient>
+    <clipPath id="face"><circle cx="256" cy="256" r="218"/></clipPath>
+  </defs>
+  <!-- coin body + rim -->
+  <circle cx="256" cy="256" r="244" fill="url(#rim)"/>
+  <circle cx="256" cy="256" r="228" fill="#0B1020"/>
+  <circle cx="256" cy="256" r="218" fill="url(#sky)"/>
+  <g clip-path="url(#face)">
+    <!-- sunset sun -->
+    <circle cx="256" cy="292" r="128" fill="url(#sun)"/>
+    <g fill="#1B1240">
+      <rect x="128" y="318" width="256" height="6"/>
+      <rect x="128" y="340" width="256" height="9"/>
+      <rect x="128" y="364" width="256" height="12"/>
+    </g>
+    <!-- horizon + island -->
+    <rect x="0" y="392" width="512" height="120" fill="#0B1020"/>
+    <path d="M150 392 Q256 352 362 392 Z" fill="#0B1020"/>
+    <path d="M150 392 Q256 352 362 392" fill="none" stroke="#2EE6D6" stroke-width="3" opacity="0.9"/>
+    <!-- palm: trunk -->
+    <path d="M262 372 C258 322 266 270 286 214" fill="none" stroke="#0B1020" stroke-width="13" stroke-linecap="round"/>
+    <path d="M262 372 C258 322 266 270 286 214" fill="none" stroke="#2EE6D6" stroke-width="2.5" stroke-linecap="round" opacity="0.8" transform="translate(-3 0)"/>
+    <!-- palm: fronds -->
+    <g fill="#0B1020" stroke="#2EE6D6" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M286 214 C250 170 190 168 146 202 C196 190 238 198 286 214 Z"/>
+      <path d="M286 214 C262 150 214 118 160 124 C214 142 250 170 286 214 Z"/>
+      <path d="M286 214 C292 150 330 110 384 106 C340 134 314 168 286 214 Z"/>
+      <path d="M286 214 C322 168 382 168 426 206 C378 190 334 196 286 214 Z"/>
+      <path d="M286 214 C318 196 372 214 396 262 C358 234 322 226 286 214 Z"/>
+      <path d="M286 214 C252 198 200 214 176 262 C214 234 250 226 286 214 Z"/>
+    </g>
+    <circle cx="286" cy="216" r="8" fill="#0B1020" stroke="#2EE6D6" stroke-width="2.5"/>
+  </g>
+  <!-- inner ring -->
+  <circle cx="256" cy="256" r="218" fill="none" stroke="#2EE6D6" stroke-opacity="0.55" stroke-width="2"/>
+</svg>

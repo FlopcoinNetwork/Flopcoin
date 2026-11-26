@@ -9,7 +9,7 @@ flopcoind on archlinux:
 
 ```sh
 pacman -S git base-devel boost libevent python db
-git clone https://github.com/Flopcoin/Flopcoin.git
+git clone https://github.com/FlopcoinNetwork/Flopcoin.git
 cd flopcoin/
 ./autogen.sh
 ./configure --without-gui --without-miniupnpc

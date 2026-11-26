@@ -4,7 +4,7 @@
 //
 // Use fields 100+ for extensions;
 // to avoid conflicts, register extensions via pull-req at:
-// https://github.com/flopcoin/dips
+// https://github.com/FlopcoinNetwork/dips
 //
 
 syntax = "proto2";

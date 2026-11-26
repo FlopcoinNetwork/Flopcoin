@@ -1,4 +1,8 @@
 package=openssl
+# NOTE (v2.0.2 plan): OpenSSL 1.1.1w (https://www.openssl.org/source/old/1.1.1/openssl-1.1.1w.tar.gz,
+# sha256 cf3098950cb4d853ad95c0841f1f9c6d3dc102dccfcacd521d93925208b76ac8) is NOT a drop-in here:
+# Qt 5.7.1 (-openssl-linked) does not support OpenSSL 1.1 and this recipe (Makefile.org, secure_getenv.patch,
+# no-jpake/no-krb5/no-rsax) is 1.0.2-specific. The upgrade ships together with Qt 5.15 in v2.0.2.
 $(package)_version=1.0.2
 $(package)_version_suffix=u
 $(package)_download_path=https://www.openssl.org/source/old/$($(package)_version)

@@ -129,3 +129,20 @@ stage/
 *.iws
 *.iml
 *.ipr
+
+# FlopcoinNetwork: upstream-tracked files that the generic rules above would hide
+!depends/Makefile
+!src/qt/Makefile
+!src/qt/test/Makefile
+!src/test/Makefile
+!src/univalue/gen/
+!src/univalue/gen/gen.cpp
+!contrib/rpm/*.patch
+
+# FlopcoinNetwork: never commit secrets or local env files
+.env
+.env.*
+*.key
+*-private.asc
+*secret*.asc
+passphrase*.txt

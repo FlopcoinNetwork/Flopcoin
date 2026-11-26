@@ -27,8 +27,8 @@ Build-Depends: debhelper,
  libzmq3-dev
 Standards-Version: 3.9.2
 Homepage: http://www.flopcoin.net/
-Vcs-Git: git://github.com/Flopcoin/Flopcoin.git
-Vcs-Browser: http://github.com/Flopcoin/Flopcoin
+Vcs-Git: git://github.com/FlopcoinNetwork/Flopcoin.git
+Vcs-Browser: https://github.com/FlopcoinNetwork/Flopcoin
 
 Package: flopcoind
 Architecture: any

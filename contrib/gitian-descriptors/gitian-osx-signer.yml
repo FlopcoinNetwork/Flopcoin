@@ -7,7 +7,7 @@ architectures:
 packages:
 - "faketime"
 remotes:
-- "url": "https://github.com/Flopcoin/Flopcoin-detached-sigs.git"
+- "url": "https://github.com/FlopcoinNetwork/Flopcoin-detached-sigs.git"
   "dir": "signature"
 files:
 - "flopcoin-osx-unsigned.tar.gz"

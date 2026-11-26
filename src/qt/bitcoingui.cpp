@@ -175,23 +175,21 @@ BitcoinGUI::BitcoinGUI(const PlatformStyle *_platformStyle, const NetworkStyle *
         setCentralWidget(rpcConsole);
     }
 
-    // Flopcoin: load fallback font in case Comic Sans is not available on the system
-    QFontDatabase::addApplicationFont(":fonts/ComicNeue-Bold");
-    QFontDatabase::addApplicationFont(":fonts/ComicNeue-Bold-Oblique");
-    QFontDatabase::addApplicationFont(":fonts/ComicNeue-Light");
-    QFontDatabase::addApplicationFont(":fonts/ComicNeue-Light-Oblique");
-    QFontDatabase::addApplicationFont(":fonts/ComicNeue-Regular");
-    QFontDatabase::addApplicationFont(":fonts/ComicNeue-Regular-Oblique");
-    QFont::insertSubstitution("Comic Sans MS", "Comic Neue");
+    // Flopcoin "Palm Protocol" design system: bundled Inter (UI) and JetBrains Mono (addresses, console).
+    QFontDatabase::addApplicationFont(":fonts/Inter-Regular");
+    QFontDatabase::addApplicationFont(":fonts/Inter-Medium");
+    QFontDatabase::addApplicationFont(":fonts/Inter-Bold");
+    QFontDatabase::addApplicationFont(":fonts/JetBrainsMono-Regular");
+    QFontDatabase::addApplicationFont(":fonts/JetBrainsMono-Bold");
 
-    // Flopcoin: load this bundled font for Settings -> Options in case it's not available on the system
+    // Flopcoin: bundled Noto Sans stays as fallback for Settings -> Options and non-Latin scripts.
     QFontDatabase::addApplicationFont(":fonts/NotoSans-Bold");
     QFontDatabase::addApplicationFont(":fonts/NotoSans-Light");
     QFontDatabase::addApplicationFont(":fonts/NotoSans-Medium");
     QFontDatabase::addApplicationFont(":fonts/NotoSans-Regular");
 
-    // Flopcoin: Specify Comic Sans as new font.
-    QFont newFont("infoma", 9);
+    // Flopcoin: application font is Inter.
+    QFont newFont("Inter", 9);
 
     // Flopcoin: Set new application font
     QApplication::setFont(newFont);

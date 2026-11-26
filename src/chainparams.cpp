@@ -168,8 +168,6 @@ public:
         pchMessageStart[3] = 0xda;
 
 
-	LogPrintf("INFO: Using new messageStart for protocol v2.0.0.0 fork at block %d\n", consensus.V2_0ForkHeight);
-
         nDefaultPort = 32552;
         nPruneAfterHeight = 100000;
 
@@ -182,7 +180,7 @@ public:
         assert(genesis.hashMerkleRoot == uint256S("0xd646459741e2708a78a3c00f7d42790509ef11c8448930b478bbcf6b6ee25961"));
 
         // Note that of those with the service bits flag, most only support a subset of possible options
-        vSeeds.push_back(CDNSSeedData("node.flopcoin.net", "seed.flopcoin.net", true));
+        vSeeds.push_back(CDNSSeedData("node1.flopcoin.net", "seed.flopcoin.net", true));
         vSeeds.push_back(CDNSSeedData("node2.flopcoin.net", "seed2.flopcoin.net"));
 
         base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,35);
@@ -205,15 +203,18 @@ public:
             (      28838, uint256S("0x674e86088d3990535d366b6ca4a5ffc92759900d44001da99832c63a5f379e36"))
             (      109504, uint256S("0x3ca447af0d850da01c8de0d9460fd4bb77a612fc670ec6a5ba7c9ddb3ae85491"))
             (      111006, uint256S("0x0cc5f930f568b8771242f9c733a52a83ca30319ad955fa555a8c0bd96185033d"))
+            (      945500, uint256S("0xea7a6176e0b7bc99cb6384ac1b482ea9f30d08e0ba06cf17583300c630cb49b3"))
         };
 
         chainTxData = ChainTxData{
-            // Data as of block 3ca447af0d850da01c8de0d9460fd4bb77a612fc670ec6a5ba7c9ddb3ae85491 (height 109504).
-            // Tx estimate based on average of year 2018 (~27k transactions per day)
-            1742625155, // * UNIX timestamp of last checkpoint block
-            136669,   // * total number of transactions between genesis and last checkpoint
-                        //   (the tx=... number in the SetBestChain debug.log lines)
-            1.000      // * estimated number of transactions per second after checkpoint
+            // Data as of block d0c159e1ae53d102ad0fcdc1d71ba72bc854c0102a74265500258b16d76722f2 (height 945767),
+            // taken from the UpdateTip log line of the project node on 2026-11-26 (progress estimate only,
+            // no consensus impact).
+            1795733300, // * UNIX timestamp of last checkpoint block
+            1145686,    // * total number of transactions between genesis and last checkpoint
+                        //   (the tx=... number in the UpdateTip debug.log lines)
+            0.019       // * estimated number of transactions per second after checkpoint
+                        //   (average since block 109504)
         };
     }
 };
@@ -317,11 +318,12 @@ public:
         digishieldConsensus.pRight = &minDifficultyConsensus;
         minDifficultyConsensus.pRight = &auxpowConsensus;
 
-        pchMessageStart[0] = 0xd5;
-        pchMessageStart[1] = 0xa9;
-        pchMessageStart[2] = 0xf0;
-        pchMessageStart[3] = 0xb2;
-        nDefaultPort = 44556;
+        // Flopcoin testnet: own magic and port so it can never mix with Dogecoin testnet or Flopcoin mainnet.
+        pchMessageStart[0] = 0xfa;
+        pchMessageStart[1] = 0xbf;
+        pchMessageStart[2] = 0xb5;
+        pchMessageStart[3] = 0xdb;
+        nDefaultPort = 42552;
         nPruneAfterHeight = 1000;
 
         genesis = CreateGenesisBlock(1733419386, 308587, 0x1e0ffff0, 1, 88 * COIN);
@@ -332,9 +334,8 @@ public:
         assert(consensus.hashGenesisBlock == uint256S("0xf4a99d0171235dab2cc2efb14055b86f96c9eda1653ff0a3b2153146391fe300"));
         assert(genesis.hashMerkleRoot == uint256S("0xd646459741e2708a78a3c00f7d42790509ef11c8448930b478bbcf6b6ee25961"));
 
-        //vSeeds.clear();
-        // nodes with support for servicebits filtering should be at the top
-        vSeeds.push_back(CDNSSeedData("cc", "seeds.altcoinspool.cc"));
+        // No third-party seeds: use -addnode=testnet.flopcoin.net:42552 or -connect until a testnet seeder is published.
+        vSeeds.clear();
 
         base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,56);
         base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,76);
@@ -430,10 +431,11 @@ public:
         digishieldConsensus.pRight = &auxpowConsensus;
         pConsensusRoot = &digishieldConsensus;
 
+        // Flopcoin regtest: magic differs from mainnet (fabfb5da) and testnet (fabfb5db).
         pchMessageStart[0] = 0xfa;
         pchMessageStart[1] = 0xbf;
         pchMessageStart[2] = 0xb5;
-        pchMessageStart[3] = 0xda;
+        pchMessageStart[3] = 0xdc;
         nDefaultPort = 18444;
         nPruneAfterHeight = 1000;
 

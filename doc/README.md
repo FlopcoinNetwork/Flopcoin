@@ -18,7 +18,7 @@ The Flopcoin repo's [root README](/README.md) contains relevant information on t
 - [Benchmarking](benchmarking.md)
 
 ### Resources
-* Discuss on the [BitcoinTalk](https://bitcointalk.org/) forums, in the [Flopcoin thread](https://bitcointalk.org/index.php?topic=361813.0).
+* Discuss on the [BitcoinTalk](https://bitcointalk.org/) forums, in the [Flopcoin thread](https://flopcoin.net/community.0).
 * Discuss on [#flopcoin-dev](http://webchat.freenode.net/?channels=flopcoin-dev) on Freenode. If you don't have an IRC client use [webchat here](http://webchat.freenode.net/?channels=flopcoin-dev).
 
 ### Miscellaneous

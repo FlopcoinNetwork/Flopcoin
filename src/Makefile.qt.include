@@ -354,12 +354,11 @@ RES_IMAGES =
 RES_MOVIES = $(wildcard $(srcdir)/qt/res/movies/spinner-*.png)
 
 RES_FONTS = \
-  qt/res/fonts/ComicNeue-Bold-Oblique.ttf \
-  qt/res/fonts/ComicNeue-Bold.ttf \
-  qt/res/fonts/ComicNeue-Light-Oblique.ttf \
-  qt/res/fonts/ComicNeue-Light.ttf \
-  qt/res/fonts/ComicNeue-Regular-Oblique.ttf \
-  qt/res/fonts/ComicNeue-Regular.ttf \
+  qt/res/fonts/Inter-Bold.ttf \
+  qt/res/fonts/Inter-Medium.ttf \
+  qt/res/fonts/Inter-Regular.ttf \
+  qt/res/fonts/JetBrainsMono-Bold.ttf \
+  qt/res/fonts/JetBrainsMono-Regular.ttf \
   qt/res/fonts/NotoSans-Bold.ttf \
   qt/res/fonts/NotoSans-Light.ttf \
   qt/res/fonts/NotoSans-Medium.ttf \

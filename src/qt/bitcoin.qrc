@@ -96,16 +96,14 @@
         <file alias="spinner-035">res/movies/spinner-035.png</file>
     </qresource>
     <qresource prefix="/fonts">
-        <file alias="ComicNeue-Bold">res/fonts/ComicNeue-Bold.ttf</file>
-        <file alias="ComicNeue-Bold-Oblique">res/fonts/ComicNeue-Bold-Oblique.ttf</file>
-        <file alias="ComicNeue-Light">res/fonts/ComicNeue-Light.ttf</file>
-        <file alias="ComicNeue-Light-Oblique">res/fonts/ComicNeue-Light-Oblique.ttf</file>
-        <file alias="ComicNeue-Regular">res/fonts/ComicNeue-Regular.ttf</file>
-        <file alias="ComicNeue-Regular-Oblique">res/fonts/ComicNeue-Regular-Oblique.ttf</file>
+        <file alias="Inter-Regular">res/fonts/Inter-Regular.ttf</file>
+        <file alias="Inter-Medium">res/fonts/Inter-Medium.ttf</file>
+        <file alias="Inter-Bold">res/fonts/Inter-Bold.ttf</file>
+        <file alias="JetBrainsMono-Regular">res/fonts/JetBrainsMono-Regular.ttf</file>
+        <file alias="JetBrainsMono-Bold">res/fonts/JetBrainsMono-Bold.ttf</file>
         <file alias="NotoSans-Bold">res/fonts/NotoSans-Bold.ttf</file>
         <file alias="NotoSans-Light">res/fonts/NotoSans-Light.ttf</file>
         <file alias="NotoSans-Medium">res/fonts/NotoSans-Medium.ttf</file>
         <file alias="NotoSans-Regular">res/fonts/NotoSans-Regular.ttf</file>
-        <file alias="infoma">res/fonts/Infoma-Regular.ttf</file>
     </qresource>
 </RCC>

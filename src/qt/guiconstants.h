@@ -50,7 +50,7 @@ static const int MAX_URI_LENGTH = 255;
 #define SPINNER_FRAMES 36
 
 #define QAPP_ORG_NAME "Flopcoin"
-#define QAPP_ORG_DOMAIN "flopcoin.org"
+#define QAPP_ORG_DOMAIN "flopcoin.net"
 #define QAPP_APP_NAME_DEFAULT "Flopcoin-Qt"
 #define QAPP_APP_NAME_TESTNET "Flopcoin-Qt-testnet"
 

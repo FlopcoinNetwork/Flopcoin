@@ -514,7 +514,7 @@ std::string HelpMessage(HelpMessageMode mode)
 
 std::string LicenseInfo()
 {
-    const std::string URL_SOURCE_CODE = "<https://github.com/Flopcoin/Flopcoin>";
+    const std::string URL_SOURCE_CODE = "<https://github.com/FlopcoinNetwork/Flopcoin>";
     const std::string URL_WEBSITE = "<https://flopcoin.net>";
 
     return CopyrightHolders(strprintf(_("Copyright (C) %i-%i"), 2013, COPYRIGHT_YEAR) + " ") + "\n" +

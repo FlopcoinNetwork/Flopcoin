@@ -44,6 +44,7 @@ The interface is defined in the C header `flopcoinconsensus.h` located in  `src/
 
 ### Example Implementations
 - [NBitcoin](https://github.com/NicolasDorier/NBitcoin/blob/master/NBitcoin/Script.cs#L814) (.NET Bindings)
-- [node-libflopcoinconsensus](https://github.com/bitpay/node-libflopcoinconsensus) (Node.js Bindings)
-- [java-libflopcoinconsensus](https://github.com/dexX7/java-libflopcoinconsensus) (Java Bindings)
-- [flopcoinconsensus-php](https://github.com/Bit-Wasp/flopcoinconsensus-php) (PHP Bindings)
+
+Third-party bindings for the upstream Bitcoin consensus library exist for other
+languages, but none of them is maintained for Flopcoin and none is endorsed by the
+Flopcoin Network team.

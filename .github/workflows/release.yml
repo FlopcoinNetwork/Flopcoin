@@ -1,0 +1,270 @@
+name: Release build
+
+# Reproducible-style release pipeline for Flopcoin Core.
+#
+# All three platforms are built from the pinned dependency set in depends/
+# (OpenSSL 1.0.2u + Qt 5.7.1 + Boost 1.63 + Berkeley DB 5.3.28, see
+# depends/packages/*.mk), inside an ubuntu:20.04 container. This is the same
+# proven approach as the upstream Dogecoin Core 1.14 CI that this tree derives
+# from; native MSYS2 / Homebrew packages are intentionally NOT used because
+# their current Boost/BDB/protobuf/miniupnpc versions are incompatible with
+# this code base.
+#
+#   * Linux   x86_64-pc-linux-gnu    (native)
+#   * Windows x86_64-w64-mingw32     (cross, MinGW-w64 posix threads)
+#   * macOS   x86_64-apple-darwin11  (cross, MacOSX10.11 SDK, checksum-pinned)
+#
+# On a v* tag the aggregated SHA256SUMS is signed with the release key
+# 7CC271F51753FFA9DCA6FB7775C9E4D974FD659F (secrets GPG_PRIVATE_KEY and
+# GPG_PASSPHRASE) and a DRAFT GitHub Release is created with all binaries,
+# SHA256SUMS and SHA256SUMS.asc. A maintainer reviews and publishes it.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  MAKEJOBS: "-j4"
+  DEBIAN_FRONTEND: noninteractive
+  SDK_URL: "https://bitcoincore.org/depends-sources/sdks"
+  RELEASE_KEY_FPR: "7CC271F51753FFA9DCA6FB7775C9E4D974FD659F"
+
+jobs:
+  build:
+    name: Build (${{ matrix.name }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    container:
+      image: ubuntu:20.04
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: x86_64-linux
+            host: x86_64-pc-linux-gnu
+            packages: ""
+            dep-opts: ""
+            config-opts: "--with-gui=qt5 --enable-glibc-back-compat --enable-reduce-exports LDFLAGS=-static-libstdc++"
+            goal: install
+          - name: x86_64-win
+            host: x86_64-w64-mingw32
+            packages: "nsis g++-mingw-w64-x86-64 zip"
+            postinstall: |
+              update-alternatives --set x86_64-w64-mingw32-gcc /usr/bin/x86_64-w64-mingw32-gcc-posix
+              update-alternatives --set x86_64-w64-mingw32-g++ /usr/bin/x86_64-w64-mingw32-g++-posix
+            dep-opts: ""
+            config-opts: "--with-gui=qt5 --enable-reduce-exports"
+            goal: install
+          - name: x86_64-macos
+            host: x86_64-apple-darwin11
+            packages: "cmake imagemagick libcap-dev librsvg2-bin libz-dev libbz2-dev libtiff-tools libtinfo5 xorriso"
+            dep-opts: ""
+            config-opts: "--with-gui=qt5 --enable-reduce-exports"
+            goal: install
+            sdk: "10.11"
+            sdk-shasum: "bec9d089ebf2e2dd59b1a811a38ec78ebd5da18cbbcd6ab39d1e59f64ac5033f"
+
+    steps:
+      - name: Install base packages
+        run: |
+          ln -snf /usr/share/zoneinfo/Etc/UTC /etc/localtime
+          echo Etc/UTC > /etc/timezone
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            build-essential libtool autotools-dev automake pkg-config bsdmainutils \
+            curl ca-certificates rsync git procps bison patch xz-utils bzip2 file \
+            python3 python3-pip python3-setuptools python3-wheel
+          if [ -n "${{ matrix.packages }}" ]; then
+            apt-get install -y --no-install-recommends ${{ matrix.packages }}
+          fi
+
+      - name: Post install
+        if: ${{ matrix.postinstall }}
+        run: ${{ matrix.postinstall }}
+
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Mark workspace as safe for git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Compute version
+        id: ver
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=dev-${GITHUB_SHA::8}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Cache depends sources
+        uses: actions/cache@v5
+        with:
+          path: depends/sources
+          key: depends-sources-${{ hashFiles('depends/packages/*.mk') }}
+          restore-keys: depends-sources-
+
+      - name: Cache depends build
+        uses: actions/cache@v5
+        with:
+          path: depends/built
+          key: depends-built-${{ matrix.name }}-${{ hashFiles('depends/packages/*.mk', 'depends/patches/**', 'depends/hosts/*.mk', 'depends/builders/*.mk', 'depends/Makefile', 'depends/funcs.mk') }}
+
+      - name: Install macOS SDK (checksum-pinned)
+        if: ${{ matrix.sdk }}
+        env:
+          SDK_FILE: MacOSX${{ matrix.sdk }}.sdk.tar.gz
+        run: |
+          mkdir -p depends/sdk-sources depends/SDKs
+          if ! echo "${{ matrix.sdk-shasum }}  depends/sdk-sources/${SDK_FILE}" | sha256sum -c; then
+            curl --location --fail --retry 3 "${SDK_URL}/${SDK_FILE}" -o "depends/sdk-sources/${SDK_FILE}"
+            echo "${{ matrix.sdk-shasum }}  depends/sdk-sources/${SDK_FILE}" | sha256sum -c
+          fi
+          tar -C depends/SDKs -xf "depends/sdk-sources/${SDK_FILE}"
+
+      - name: Build depends
+        run: make $MAKEJOBS -C depends HOST=${{ matrix.host }} ${{ matrix.dep-opts }}
+
+      - name: Configure
+        run: |
+          ./autogen.sh
+          ./configure --prefix="$PWD/depends/${{ matrix.host }}" \
+            --disable-tests --disable-bench --disable-gui-tests \
+            ${{ matrix.config-opts }} || { cat config.log; exit 1; }
+
+      - name: Build
+        run: make $MAKEJOBS ${{ matrix.goal }} || { make ${{ matrix.goal }} V=1; exit 1; }
+
+      - name: Installer / app bundle (best effort)
+        if: matrix.name != 'x86_64-linux'
+        continue-on-error: true
+        run: make deploy
+
+      - name: Stage release files
+        env:
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          set -euo pipefail
+          BIN="depends/${{ matrix.host }}/bin"
+          NAME="flopcoin-${VERSION}-${{ matrix.name }}"
+          mkdir -p "stage/${NAME}" dist
+          for f in flopcoind flopcoin-cli flopcoin-tx flopcoin-qt; do
+            for e in "" ".exe"; do
+              if [ -f "${BIN}/${f}${e}" ]; then cp "${BIN}/${f}${e}" "stage/${NAME}/"; fi
+            done
+          done
+          test -n "$(ls -A "stage/${NAME}")"
+          cp COPYING "stage/${NAME}/COPYING"
+          cp README.md "stage/${NAME}/README.md"
+          cp "doc/release-notes/release-notes-${VERSION}.md" "stage/${NAME}/" 2>/dev/null || true
+          if [ "${{ matrix.name }}" = "x86_64-win" ]; then
+            (cd stage && zip -9 -r "../dist/${NAME}.zip" "${NAME}")
+            cp flopcoin-*-win64-setup.exe "dist/flopcoin-${VERSION}-win64-setup.exe" 2>/dev/null || true
+          else
+            tar -C stage -czf "dist/${NAME}.tar.gz" "${NAME}"
+          fi
+          if [ "${{ matrix.name }}" = "x86_64-macos" ] && [ -f Flopcoin-Core.dmg ]; then
+            cp Flopcoin-Core.dmg "dist/flopcoin-${VERSION}-osx.dmg"
+          fi
+          (cd dist && sha256sum * | tee SHA256SUMS.part)
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v6
+        with:
+          name: flopcoin-${{ steps.ver.outputs.version }}-${{ matrix.name }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    name: SHA256SUMS, GPG signature, draft release
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout release notes
+        uses: actions/checkout@v5
+        with:
+          sparse-checkout: doc/release-notes
+
+      - name: Resolve release notes
+        id: notes
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          F="doc/release-notes/release-notes-${V}.md"
+          if [ ! -f "$F" ]; then F="RELEASE_BODY.md"; echo "Flopcoin Core ${GITHUB_REF_NAME}" > "$F"; fi
+          echo "file=$F" >> "$GITHUB_OUTPUT"
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v7
+        with:
+          path: dist
+          pattern: flopcoin-*
+          merge-multiple: true
+
+      - name: Aggregate SHA256SUMS
+        run: |
+          set -euo pipefail
+          cd dist
+          rm -f SHA256SUMS.part
+          find . -maxdepth 1 -type f ! -name 'SHA256SUMS*' -printf '%f\n' | LC_ALL=C sort | xargs sha256sum > SHA256SUMS
+          cat SHA256SUMS
+          test -s SHA256SUMS
+
+      - name: Sign SHA256SUMS with the release key
+        if: ${{ github.ref_type == 'tag' }}
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GPG_PRIVATE_KEY}" ] || [ -z "${GPG_PASSPHRASE}" ]; then
+            echo "::error::Secrets GPG_PRIVATE_KEY / GPG_PASSPHRASE are not configured"; exit 1
+          fi
+          export GNUPGHOME="$(mktemp -d)"
+          chmod 700 "$GNUPGHOME"
+          trap 'gpgconf --kill gpg-agent || true; rm -rf "$GNUPGHOME"' EXIT
+          umask 077
+          printf '%s' "${GPG_PASSPHRASE}" > "$GNUPGHOME/pass"
+          printf '%s\n' "${GPG_PRIVATE_KEY}" > "$GNUPGHOME/key.asc"
+          gpg --batch --pinentry-mode loopback --passphrase-file "$GNUPGHOME/pass" --import "$GNUPGHOME/key.asc"
+          rm -f "$GNUPGHOME/key.asc"
+          gpg --batch --list-secret-keys --with-colons | grep -q "^fpr:::::::::${RELEASE_KEY_FPR}:" \
+            || { echo "::error::Imported key is not ${RELEASE_KEY_FPR}"; exit 1; }
+          gpg --batch --yes --pinentry-mode loopback --passphrase-file "$GNUPGHOME/pass" \
+            --local-user "${RELEASE_KEY_FPR}" --armor --detach-sign --output dist/SHA256SUMS.asc dist/SHA256SUMS
+          gpg --batch --verify dist/SHA256SUMS.asc dist/SHA256SUMS
+
+      - name: Upload checksum artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: SHA256SUMS
+          path: dist/SHA256SUMS*
+          if-no-files-found: error
+
+      - name: Create draft GitHub Release
+        if: ${{ github.ref_type == 'tag' }}
+        uses: softprops/action-gh-release@v3
+        with:
+          draft: true
+          name: Flopcoin Core ${{ github.ref_name }}
+          body_path: ${{ steps.notes.outputs.file }}
+          generate_release_notes: false
+          fail_on_unmatched_files: true
+          files: |
+            dist/*

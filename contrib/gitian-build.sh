@@ -14,16 +14,16 @@ export USE_DOCKER=0
 export USE_LXC=0
 
 # Dependencies
-ossPatchUrl="https://depends.flopcoincore.org/osslsigncode-Backports-to-1.7.1.patch"
+ossPatchUrl="https://flopcoin.net/depends/osslsigncode-Backports-to-1.7.1.patch"
 ossPatchHash="a8c4e9cafba922f89de0df1f2152e7be286aba73f78505169bc351a7938dd911"
 
-ossTarUrl="https://depends.flopcoincore.org/osslsigncode_1.7.1.orig.tar.gz"
+ossTarUrl="https://flopcoin.net/depends/osslsigncode_1.7.1.orig.tar.gz"
 ossTarHash="f9a8cdb38b9c309326764ebc937cba1523a3a751a7ab05df3ecc99d18ae466c9"
 
-macosSdkUrl="https://depends.flopcoincore.org/MacOSX10.11.sdk.tar.gz"
+macosSdkUrl="https://flopcoin.net/depends/MacOSX10.11.sdk.tar.gz"
 macosSdkHash="bec9d089ebf2e2dd59b1a811a38ec78ebd5da18cbbcd6ab39d1e59f64ac5033f"
 
-liefUrl="https://depends.flopcoincore.org/lief-0.12.3-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+liefUrl="https://flopcoin.net/depends/lief-0.12.3-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
 liefHash="c848aadac0816268aeb9dde7cefdb54bf24f78e664a19e97e74c92d3be1bb147"
 
 # What to do
@@ -36,7 +36,7 @@ test=false
 # Other Basic variables
 SIGNER=
 VERSION=
-url=https://github.com/Flopcoin/Flopcoin
+url=https://github.com/FlopcoinNetwork/Flopcoin
 proc=2
 mem=2000
 scriptName=$(basename -- "$0")
@@ -69,7 +69,7 @@ Options:
 -j proc             Number of processes to use. Default $proc
 -m n                Memory to allocate in MiB. Default $mem
 -c|--commit         Indicate that the version argument is for a commit or branch
--u|--url repo       Specify the URL of the repository. Default is https://github.com/Flopcoin/Flopcoin
+-u|--url repo       Specify the URL of the repository. Default is https://github.com/FlopcoinNetwork/Flopcoin
 --test              CI TEST. Uses Docker
 -h|--help           Print this help message
 EOF
@@ -257,8 +257,8 @@ fi
 ### Setup ###
 
 if [[ $setup == true ]]; then
-    git clone https://github.com/flopcoin/gitian.sigs.git
-    git clone https://github.com/Flopcoin/Flopcoin-detached-sigs.git
+    git clone https://github.com/FlopcoinNetwork/gitian.sigs.git
+    git clone https://github.com/FlopcoinNetwork/Flopcoin-detached-sigs.git
     git clone https://github.com/devrandom/gitian-builder.git
 
     pushd ./gitian-builder

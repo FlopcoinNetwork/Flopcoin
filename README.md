@@ -1,166 +1,121 @@
-<h1 align="center">
-<img src="https://i.imgur.com/h0hD7dD.png" alt="Flopcoin" width="300"/>
-<br/><br/>
-Flopcoin Core [FLOP, F]
-</h1>
-Flopcoin is a layer 1, no-premine, decentralized cryptocurrency that launched on December 9th, 2024. It was forked from Dogecoin and is secured with proof-of-work mining using the scrypt algorithm. his means there are no liquidity pools to drain, no blacklisting wallets, and no confusing smart contracts. Flopcoin is a simple blockchain for the people, by the people.
-<br/><br/>
-The name "Flopcoin" is an homage to the "Floptropica" meme community and thus is considered a memecoin. Beyond being just a store of value or a digital currency, we hope to integrate Flopcoin into a tipping platform that spans across all social media services to allow rewarding your favorite content creators.
-<br/><br/>
-The Flopcoin Core software allows anyone to operate a node in the Flopcoin blockchain network and use the Scrypt hashing method for Proof of Work. It is adapted from Dogecoin Core, Bitcoin Core, and other cryptocurrencies.
-<br/><br/>
-For information about the default fees used on the Flopcoin network, please
-refer to the [fee recommendation](doc/fee-recommendation.md).
-<br/><br/>
+# Flopcoin
 
-**Website:** [http://flopcoin.net/](http://flopcoin.net/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](COPYING)
+[![Version](https://img.shields.io/badge/version-2.0.1.0-blue.svg)](https://github.com/FlopcoinNetwork/Flopcoin/releases)
 
-## Dogecoin Differences
+**Flopcoin** — a community-owned, Scrypt-mined cryptocurrency with AuxPoW (merge-mining)
+support, maintaining full consensus compatibility with the legacy Flopcoin chain from
+block 0 (genesis `05/12/2024 - This is Flopcoin.`).
 
-Flopcoin is a fork of Dogecoin. For the sake of familiarity, we will attempt to keep Flopcoin similar to Dogecoin.
+This repository contains the official reference implementation of the Flopcoin Core
+client (`flopcoind`, `flopcoin-cli`, `flopcoin-tx`, `flopcoin-qt`).
 
-Changes:
+---
 
-* Addresses start with `F` instead of `D`
-* GUI themed for Flopcoin
+## Key facts
 
-* Coin Name    : Flopcoin
-* Coin ticker  : FLOP
-* Algorithm    : Scrypt
-* Block Time   : 60 seconds
-* Default Port : 32552
-* Explorer 1   : https://explorer.flopcoin.net
-* github       : https://github.com/Flopcoin/Flopcoin
-* Wallet       : https://github.com/Flopcoin/Flopcoin/releases
+| Item | Value |
+|---|---|
+| Client version | **v2.0.1.0** (user agent `/Floptoshi:2.0.1.0/`, protocol `70016`) |
+| PoW algorithm | Scrypt |
+| Merge-mining | AuxPoW active from block `110000` |
+| Block time | 60 seconds (DigiShield retargeting post-block `145`) |
+| P2P port | `32552` (mainnet) / `42552` (testnet) / `18444` (regtest) |
+| RPC port | `32551` (mainnet, bound to `127.0.0.1`) / `42551` (testnet) / `18332` (regtest) |
+| Network magic | `fa bf b5 da` (mainnet) / `fa bf b5 db` (testnet) / `fa bf b5 dc` (regtest) |
+| Last checkpoint | `945500` → `ea7a6176e0b7bc99cb6384ac1b482ea9f30d08e0ba06cf17583300c630cb49b3` |
+| Consensus hardfork | v2.0 at block `125000` |
+| Developer fee | 10% of block reward, enforced by consensus between blocks `125000` and `600000` |
+| Lineage | Fork of Dogecoin Core 1.14.9 (itself derived from Bitcoin Core / Litecoin); MIT |
 
+> **Note for exchanges and pools:** the developer-fee period is a *consensus rule*
+> during blocks `125000–600000`. See [docs/EXCHANGE_INTEGRATION.md](docs/EXCHANGE_INTEGRATION.md)
+> and [docs/POOL_SETUP.md](docs/POOL_SETUP.md) for exact payload rules.
 
-## Usage 💻
+---
 
-To start your journey with Flopcoin Core, see the [installation guide](INSTALL.md) and the [getting started](doc/getting-started.md) tutorial.
+## Links
 
-The JSON-RPC API provided by Flopcoin Core is self-documenting and can be browsed with `flopcoin-cli help`, while detailed information for each command can be viewed with `flopcoin-cli help <command>`. Alternatively, see the [Bitcoin Core documentation](https://developer.bitcoin.org/reference/rpc/) - which implement a similar protocol - to get a browsable version.
+- Website: <https://flopcoin.net>
+- Block explorer: <https://explorer.flopcoin.net>
+- Light wallets (ElectrumX): `electrumx1.flopcoin.net`, `electrumx2.flopcoin.net`
+- Seeds: `seed.flopcoin.net`, `seed2.flopcoin.net` (nodes `node1.flopcoin.net`, `node2.flopcoin.net`)
+- Releases: <https://github.com/FlopcoinNetwork/Flopcoin/releases>
+- Security contact: [SECURITY.md](SECURITY.md)
 
-<font face="Verdana"><b>Block Rewards Distribution</b></font>
-&nbsp;</p>
-<table border="1" width="46%">
-	<tr>
-		<td width="230"><b>Starting Block</b></td>
-		<td width="270"><b>End Block</b></td>
-		<td><b>Rewards</b></td>
-	</tr>
-	<tr>
-		<td width="230">1</td>
-		<td width="270">99,999</td>
-		<td>500,000</td>
-	</tr>
-	<tr>
-		<td width="230">100,000</td>
-		<td width="270">199,999</td>
-		<td>250,000</td>
-	</tr>
-	<tr>
-		<td width="230">200,000</td>
-		<td width="270">299,999</td>
-		<td>125,000</td>
-	</tr>
-	<tr>
-		<td width="230">300,000</td>
-		<td width="270">399,999</td>
-		<td>62,500</td>
-	</tr>
-	<tr>
-		<td width="230">400,000</td>
-		<td width="270">499,999</td>
-		<td>31,250</td>
-	</tr>
-	<tr>
-		<td width="230">500,000</td>
-		<td width="270">599,999</td>
-		<td>15,625</td>
-	</tr>
-	<tr>
-		<td width="230">600,000</td>
-		<td width="270">unlimited supply</td>
-		<td>10,000</td>
-	</tr>
-</table>
+---
 
-<font face="Verdana"><b>Running a Full Node</b></font>
+## Build
 
-Running a full node helps contribute to the Flopcoin network's security and decentralization by relaying data to other nodes and verifying transactions. If you would like to run a full node, simply download the Flopcoin Core wallet, let the blockchain fully sync, and ensure your network has port 32552 forwarded to allow incoming connections. 
-&nbsp;</p>
-<table border="1" width="46%">
-	<tr>
-		<td width="230"><b>Default Port</b></td>
-		<td width="270">32552</td>
-	</tr>
-</table>
+See [doc/build-unix.md](doc/build-unix.md), [doc/build-windows.md](doc/build-windows.md) and
+[doc/build-macos.md](doc/build-macos.md) for the full instructions. A quick start on Linux:
 
-## Ongoing development 💻
+```sh
+./autogen.sh
+./configure          # add --with-gui=qt5 --enable-wallet as needed
+make -j"$(nproc)"
+```
 
-Flopcoin Core is an open source and community driven software. The development
-process is open and publicly visible; anyone can see, discuss and work on the
-software.
+To build with the pinned dependency set:
 
-Main development resources:
+```sh
+cd depends
+make                    # cross-compilation toolchain
+cd ..
+./autogen.sh
+./configure --prefix=$(pwd)/depends/x86_64-pc-linux-gnu
+make -j"$(nproc)"
+```
 
-* [GitHub Projects](https://github.com/Flopcoin/Flopcoin/projects) is used to
-  follow planned and in-progress work for upcoming releases.
-* [GitHub Discussion](https://github.com/Flopcoin/Flopcoin/discussions) is used
-  to discuss features, planned and unplanned, related to both the development of
-  the Flopcon Core software, the underlying protocols and the FLOP asset.
+Binaries are produced in `src/` (`flopcoind`, `flopcoin-cli`, `flopcoin-tx`) and `src/qt/`
+(`flopcoin-qt`).
 
+---
 
-### Version strategy
-Version numbers are following ```major.minor.patch``` semantics.
+## Running
 
-### Branches
-There are 3 types of branches in this repository:
+```sh
+# headless daemon
+./src/flopcoind -daemon
+# CLI
+./src/flopcoin-cli getblockchaininfo
+# GUI
+./src/qt/flopcoin-qt
+```
 
-- **master:** Stable, contains the latest version of the latest *major.minor* release.
-- **maintenance:** Stable, contains the latest version of previous releases, which are still under active maintenance. Format: ```<version>-maint```
-- **development:** Unstable, contains new code for planned releases. Format: ```<version>-dev```
+Default data directory: `~/.flopcoin/` (Linux/macOS) or `%APPDATA%\Flopcoin\` (Windows).
+A minimal reference configuration is provided in [docs/flopcoin.conf](docs/flopcoin.conf).
 
-*Master and maintenance branches are exclusively mutable by release. Planned*
-*releases will always have a development branch and pull requests should be*
-*submitted against those. Maintenance branches are there for **bug fixes only,***
-*please submit new features against the development branch with the highest version.*
+---
 
-## Contributing 🤝
+## Ecosystem
 
-If you find a bug or experience issues with this software, please report it
-using the [issue system](https://github.com/Flopcoin/Flopcoin/issues).
+| Repository | Purpose |
+|---|---|
+| [`FlopcoinNetwork/Flopcoin`](https://github.com/FlopcoinNetwork/Flopcoin) | This repository (Core daemon, RPC, wallet, GUI) |
+| [`FlopcoinNetwork/FlopBlocks`](https://github.com/FlopcoinNetwork/FlopBlocks) | Block explorer (fork of eIquidus / Iquidus Explorer) |
+| [`FlopcoinNetwork/Electrumx-Flop`](https://github.com/FlopcoinNetwork/Electrumx-Flop) | ElectrumX server for light wallets |
+| [`FlopcoinNetwork/flopcoin-seeder`](https://github.com/FlopcoinNetwork/flopcoin-seeder) | DNS seed crawler |
+| [`FlopcoinNetwork/WFLOP-Contract`](https://github.com/FlopcoinNetwork/WFLOP-Contract) | Wrapped Flopcoin (ERC-20 on Polygon) |
 
-Please see [the contribution guide](CONTRIBUTING.md) to see how you can
-participate in the development of Flopcoin Core. There are often
-[topics seeking help](https://github.com/Flopcoin/Flopcoin/labels/help%20wanted)
-where your contributions will have high impact and get very appreciation.
+---
 
-## Communities 🐸
+## Contributing
 
-You can join the communities on different social media.
-To see what's going on, meet people & discuss, find the latest meme, learn
-about Flopcoin, give or ask for help, to share your project.
+We welcome contributions. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first, follow the
+existing coding conventions (C++11, consistent with upstream Bitcoin/Dogecoin Core style),
+and open a pull request. Release binaries are built by GitHub Actions
+(`.github/workflows/release.yml`) and their `SHA256SUMS` is signed with the release key in
+`contrib/gpg/` (fingerprint `7CC271F51753FFA9DCA6FB7775C9E4D974FD659F`). Deterministic
+Gitian/Guix builds are planned for v2.0.2 (`contrib/gitian-build.sh` is kept for reference).
 
-Here are some places to visit:
+## Security
 
+Found a vulnerability? **Do not open a public issue.** Report privately to
+`team@flopcoin.net` per [SECURITY.md](SECURITY.md). Security-relevant fixes receive
+coordinated disclosure.
 
-* [Discord](https://discord.gg/8qJqXQaczJ)
-* [Website](http://flopcoin.net/)
-* [X](https://x.com/flopcoin_dev)
+## License
 
-## Future Plan
-
-- Securing the network with more mining pools
-- Getting Flopcoin listed on popular exchanges
-- Implementing a content creator tipping platform using Flopcoin as payment.
-- Anything the community is interested in!
-
-## Frequently Asked Questions ❓
-
-Do you have a question regarding Flopcoin? An answer is perhaps already in the [FAQ](doc/FAQ.md) or the [Q&A section](https://github.com/Flopcoin/Flopcoin/discussions/categories/q-a) of the discussion board!
-
-## License ⚖️
-Flopcoin Core is released under the terms of the MIT license. See
-[COPYING](COPYING) for more information or see
-[opensource.org](https://opensource.org/licenses/MIT)
+Flopcoin Core is released under the terms of the MIT license. See [COPYING](COPYING)
+for more information or see <https://opensource.org/licenses/MIT>.

@@ -103,8 +103,8 @@ QString dateTimeStr(qint64 nTime)
 
 QFont fixedPitchFont()
 {
-    QFont font("Cursive");
-    font.setFamily("Comic Sans MS");
+    QFont font("JetBrains Mono");
+    font.setStyleHint(QFont::Monospace);
     return font;
 }
 

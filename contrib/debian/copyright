@@ -1,6 +1,6 @@
 Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: Flopcoin Core
-Source: https://github.com/Flopcoin/Flopcoin
+Source: https://github.com/FlopcoinNetwork/Flopcoin
 
 Files: *
 Copyright: 2009-2024, Bitcoin Core and Dogecoin Core Developers

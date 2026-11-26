@@ -50,5 +50,5 @@ If your node reaches block height **115000** on this version, it will no longer 
 **Please upgrade to v2.0.0.0 immediately after that block height.**
 
 👉 Download the v1.3.1.0 release:  
-https://github.com/Flopcoin/Flopcoin/releases/v1.3.1.0
+https://github.com/FlopcoinNetwork/Flopcoin/releases/v1.3.1.0
 

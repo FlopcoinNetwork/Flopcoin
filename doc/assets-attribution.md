@@ -65,3 +65,26 @@ Other
     src/qt/res/src/qt.svg
     src/qt/res/src/tx*.svg,
     src/qt/res/src/verify.svg
+
+[Inter / Rasmus Andersson](https://rsms.me/inter/)
+-----------------------
+
+* Fonts: src/qt/res/fonts/Inter-{Regular,Medium,Bold}.ttf
+* License: SIL Open Font License 1.1 (src/qt/res/fonts/OFL-Inter.txt)
+
+[JetBrains Mono / JetBrains](https://www.jetbrains.com/lp/mono/)
+-----------------------
+
+* Fonts: src/qt/res/fonts/JetBrainsMono-{Regular,Bold}.ttf
+* License: SIL Open Font License 1.1 (src/qt/res/fonts/OFL-JetBrainsMono.txt)
+
+[Noto Sans / Google, The Noto Project Authors](https://github.com/notofonts/latin-greek-cyrillic)
+-----------------------
+
+* Fonts: src/qt/res/fonts/NotoSans-{Light,Regular,Medium,Bold}.ttf (fallback for non-Latin scripts and the language selector)
+* License: SIL Open Font License 1.1 (src/qt/res/fonts/OFL-NotoSans.txt)
+
+[Flopcoin logo and icons]
+-----------------------
+
+* Master: src/qt/res/src/flopcoin-logo.svg, (c) Flopcoin Network, original artwork, MIT licensed with this repository.

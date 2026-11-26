@@ -51,4 +51,4 @@ situations but should be discussed in public in advance.
 
 See also
 ----------
-- [flopcoin-seeder](https://github.com/langerhans/flopcoin-seeder) is a reference implementation of a DNS seed.
+- [flopcoin-seeder](https://github.com/FlopcoinNetwork/flopcoin-seeder) is a reference implementation of a DNS seed.

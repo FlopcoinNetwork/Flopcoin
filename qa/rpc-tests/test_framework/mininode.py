@@ -1635,9 +1635,9 @@ class NodeConn(asyncore.dispatcher):
         b"blocktxn": msg_blocktxn
     }
     MAGIC_BYTES = {
-        "mainnet": b"\xc0\xc0\xc0\xc0",   # mainnet
-        "testnet3": b"\xfc\xc1\xb7\xdc",  # testnet3
-        "regtest": b"\xfa\xbf\xb5\xda",   # regtest
+        "mainnet": b"\xfa\xbf\xb5\xda",   # mainnet (src/chainparams.cpp CMainParams)
+        "testnet3": b"\xfa\xbf\xb5\xdb",  # testnet3 (CTestNetParams)
+        "regtest": b"\xfa\xbf\xb5\xdc",   # regtest (CRegTestParams)
     }
 
     def __init__(self, dstaddr, dstport, rpc, callback, net="regtest", services=NODE_NETWORK, send_version=True):

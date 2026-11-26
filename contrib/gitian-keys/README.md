@@ -14,3 +14,5 @@ meantime.
 gpg --import ./*.pgp
 gpg --refresh-keys
 ```
+
+The official Flopcoin Network release key is `flopcoin-release-key.asc` (fingerprint 7CC271F51753FFA9DCA6FB7775C9E4D974FD659F, details in contrib/gpg/README.md).

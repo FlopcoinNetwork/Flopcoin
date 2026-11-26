@@ -5,7 +5,7 @@ of the latest changes on NixOS.
 
 Clone and enter the repo:
 
-    $ git clone https://github.com/Flopcoin/Flopcoin
+    $ git clone https://github.com/FlopcoinNetwork/Flopcoin
     $ cd flopcoin
 
 Enter the `nix-shell` environment with all the Flopcoin dependencies present:
