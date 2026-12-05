@@ -6,7 +6,6 @@ or look for work that needs doing, please see:
 
 * [Help requests](https://github.com/FlopcoinNetwork/Flopcoin/labels/help%20wanted)
 * [Projects](https://github.com/FlopcoinNetwork/Flopcoin/projects)
-* [Flopcoindev on reddit](https://www.reddit.com/r/flopcoindev/)
 
 ## Branch Strategy
 
