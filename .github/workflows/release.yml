@@ -161,7 +161,7 @@ jobs:
           set -euo pipefail
           BIN="depends/${{ matrix.host }}/bin"
           NAME="flopcoin-${VERSION}-${{ matrix.name }}"
-          mkdir -p "stage/${NAME}" dist
+          mkdir -p "stage/${NAME}" rel
           for f in flopcoind flopcoin-cli flopcoin-tx flopcoin-qt; do
             for e in "" ".exe"; do
               if [ -f "${BIN}/${f}${e}" ]; then cp "${BIN}/${f}${e}" "stage/${NAME}/"; fi
@@ -172,21 +172,21 @@ jobs:
           cp README.md "stage/${NAME}/README.md"
           cp "doc/release-notes/release-notes-${VERSION}.md" "stage/${NAME}/" 2>/dev/null || true
           if [ "${{ matrix.name }}" = "x86_64-win" ]; then
-            (cd stage && zip -9 -r "../dist/${NAME}.zip" "${NAME}")
-            cp flopcoin-*-win64-setup.exe "dist/flopcoin-${VERSION}-win64-setup.exe" 2>/dev/null || true
+            (cd stage && zip -9 -r "../rel/${NAME}.zip" "${NAME}")
+            cp flopcoin-*-win64-setup.exe "rel/flopcoin-${VERSION}-win64-setup.exe" 2>/dev/null || true
           else
-            tar -C stage -czf "dist/${NAME}.tar.gz" "${NAME}"
+            tar -C stage -czf "rel/${NAME}.tar.gz" "${NAME}"
           fi
           if [ "${{ matrix.name }}" = "x86_64-macos" ] && [ -f Flopcoin-Core.dmg ]; then
-            cp Flopcoin-Core.dmg "dist/flopcoin-${VERSION}-osx.dmg"
+            cp Flopcoin-Core.dmg "rel/flopcoin-${VERSION}-osx.dmg"
           fi
-          (cd dist && sha256sum * | tee SHA256SUMS.part)
+          (cd rel && sha256sum * | tee SHA256SUMS.part)
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v6
         with:
           name: flopcoin-${{ steps.ver.outputs.version }}-${{ matrix.name }}
-          path: dist/*
+          path: rel/*
           if-no-files-found: error
           retention-days: 30
 
