@@ -100,6 +100,15 @@ A minimal reference configuration is provided in [docs/flopcoin.conf](docs/flopc
 
 ---
 
+## Project documents
+
+- [Changelog](CHANGELOG.md): what changed in each release
+- [Source audit](docs/AUDIT.md): what was checked, found and not checked
+- [Roadmap](ROADMAP.md): planned work (every item has an issue)
+- [Security policy](SECURITY.md): report vulnerabilities privately
+
+If the project is useful to you, a star on GitHub helps others find the official repository.
+
 ## Contributing
 
 We welcome contributions. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first, follow the
