@@ -3,7 +3,7 @@
 This guide is written for exchanges, custodians and backend integrators that need to
 connect to the Flopcoin network in a safe, compatible way.
 
-> Last updated: 2026-11-26 · Applies to **Flopcoin Core v2.0.1.0** (protocol 70016).
+> Last updated: 2026-12-07 · Applies to **Flopcoin Core v2.0.1.1** (protocol 70016).
 > Reference chain data: height ≈ 945,500 · checkpoint `ea7a6176e0b7bc99cb6384ac1b482ea9f30d08e0ba06cf17583300c630cb49b3`.
 
 ## 1. Network parameters (mainnet)

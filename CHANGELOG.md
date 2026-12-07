@@ -3,6 +3,9 @@
 All notable changes to Flopcoin Core are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/). Consensus rules are listed separately in every release.
 
+### Unreleased (v2.0.2.0 development)
+- docs: exchange integration guide and pool setup guide now reference v2.0.1.1.
+
 ## [2.0.1.1] - 2026-12-07
 
 Interface release. No consensus or network protocol changes; v2.0.1.0 and v2.0.0.0 nodes keep working.

@@ -1,7 +1,7 @@
 # Pool Setup Guide — Flopcoin
 
 Guide for mining pool operators who want to connect a Stratum/merge-mining backend to a
-Flopcoin Core node. Applies to **Flopcoin Core v2.0.1.0**.
+Flopcoin Core node. Applies to **Flopcoin Core v2.0.1.1**.
 
 ## 1. Node configuration for pools
 
