@@ -81,7 +81,7 @@ Files: src/qt/res/icons/about.png
        src/qt/res/src/bitcoin.svg
 Copyright: Bitboy, Jonas Schnelli
 License: public-domain
-Comment: Site: https://bitcointalk.org/?topic=1756.0
+Comment: Original author credit retained; public-domain artwork
 
 Files: src/crypto/scrypt*
 Copyright: 2009 Colin Percival

@@ -4,7 +4,7 @@
 '''
 Bitcoin base58 encoding and decoding.
 
-Based on https://bitcointalk.org/index.php?topic=1026.0 (public domain)
+Based on a public-domain base58 implementation.
 '''
 import hashlib
 

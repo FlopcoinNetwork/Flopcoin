@@ -14,9 +14,7 @@ To receive notifications about updates, subscribe to the release mailing list:
 
   <https://sourceforge.net/projects/dogecoin/lists/dogecoin-releases>
 
-Releases are also announced on reddit:
 
-  <https://www.reddit.com/r/dogecoindev/>
 
 Compatibility
 ==============

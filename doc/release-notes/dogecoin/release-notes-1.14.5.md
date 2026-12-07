@@ -10,9 +10,7 @@ Please report bugs using the issue tracker at github:
 
   <https://github.com/dogecoin/dogecoin/issues>
 
-To receive security and update notifications, please watch reddit or Twitter:
 
-  * https://www.reddit.com/r/dogecoindev/
   * @Dogecoin on Twitter for high priority announcements
   * @dogecoin\_devs on Twitter for updates on development work
 

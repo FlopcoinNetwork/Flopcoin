@@ -11,7 +11,7 @@ Each item has a matching issue in this repository.
 - **Triage the `make check` failures.** Run the unit tests in CI, classify every failure (consensus, network,
   wallet, GUI, outdated test) and publish the result. Consensus-related findings are reviewed with extra care.
 - **Update OpenSSL** (1.0.2u is no longer maintained) and **Qt**, keeping `wallet.dat` compatibility.
-- **Fix the dead link** to `FlopcoinNetwork/dips` in the sources.
+- ~~Fix the dead link to `FlopcoinNetwork/dips` in the sources~~ (done: now points to the Flopcoin issue tracker).
 
 ## Later
 - Selected security fixes from upstream Dogecoin 1.14.x, Litecoin and Bitcoin, backported one at a time. Our tree is

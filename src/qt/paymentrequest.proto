@@ -3,8 +3,8 @@
 // Derived from the Bitcoin Payment Protocol
 //
 // Use fields 100+ for extensions;
-// to avoid conflicts, register extensions via pull-req at:
-// https://github.com/FlopcoinNetwork/dips
+// to avoid conflicts, register extensions by opening an issue at:
+// https://github.com/FlopcoinNetwork/Flopcoin/issues
 //
 
 syntax = "proto2";
