@@ -45,7 +45,7 @@ const std::string CLIENT_NAME("Floptoshi");
 //! git will put "#define GIT_ARCHIVE 1" on the next line inside archives. 
 #define GIT_ARCHIVE 1
 #ifdef GIT_ARCHIVE
-#define GIT_COMMIT_ID "v2.0.1.0"
+#define GIT_COMMIT_ID "v2.0.1.1"
 #define GIT_COMMIT_DATE "Thu, 26 Nov 2026 00:00:00 +0000"
 #endif
 

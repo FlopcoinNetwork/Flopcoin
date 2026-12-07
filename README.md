@@ -1,7 +1,7 @@
 # Flopcoin
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](COPYING)
-[![Version](https://img.shields.io/badge/version-2.0.1.0-blue.svg)](https://github.com/FlopcoinNetwork/Flopcoin/releases)
+[![Version](https://img.shields.io/badge/version-2.0.1.1-blue.svg)](https://github.com/FlopcoinNetwork/Flopcoin/releases)
 
 **Flopcoin** — a community-owned, Scrypt-mined cryptocurrency with AuxPoW (merge-mining)
 support, maintaining full consensus compatibility with the legacy Flopcoin chain from
@@ -16,7 +16,7 @@ client (`flopcoind`, `flopcoin-cli`, `flopcoin-tx`, `flopcoin-qt`).
 
 | Item | Value |
 |---|---|
-| Client version | **v2.0.1.0** (user agent `/Floptoshi:2.0.1.0/`, protocol `70016`) |
+| Client version | **v2.0.1.1** (user agent `/Floptoshi:2.0.1/`, protocol `70016`) |
 | PoW algorithm | Scrypt |
 | Merge-mining | AuxPoW active from block `110000` |
 | Block time | 60 seconds (DigiShield retargeting post-block `145`) |

@@ -3,9 +3,10 @@
 All notable changes to Flopcoin Core are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/). Consensus rules are listed separately in every release.
 
-## [Unreleased] (branch dev/v2.0.2.0)
+## [2.0.1.1] - 2026-12-07
 
-No consensus changes.
+Interface release. No consensus or network protocol changes; v2.0.1.0 and v2.0.0.0 nodes keep working.
+Release notes: `doc/release-notes/release-notes-2.0.1.1.md`.
 
 ### Changed
 - New Flopcoin logo (neon palm at sunset) in the app icons, installer banners, Windows icon and the wallet
