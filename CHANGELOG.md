@@ -3,6 +3,21 @@
 All notable changes to Flopcoin Core are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/). Consensus rules are listed separately in every release.
 
+## [Unreleased] (branch dev/v2.0.2.0)
+
+No consensus changes.
+
+### Changed
+- New Flopcoin logo (neon palm at sunset) in the app icons, installer banners, Windows icon and the wallet
+  Overview page (`wallet_bgcoin.png`), the paper wallet artwork and the developer documentation.
+  The v2.0.1.0 download still shows the legacy logo in the Overview page; the next release fixes it.
+- Removed links to resources that the project does not operate (forum threads, old chat and Reddit links) from
+  the documentation, source comments and release-note files. The dead `dips` link now points to the issue tracker.
+
+### CI
+- New workflow `tests.yml` runs `make check` on every push to `dev/**` and uploads the full log, so that every
+  failing unit test can be classified instead of being hidden. Tests are not disabled and consensus code is not touched.
+
 ## [2.0.1.0] - 2026-12-05
 
 First release prepared by the Flopcoin Network team after a source audit of v2.0.0.0
