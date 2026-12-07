@@ -1,0 +1,88 @@
+name: Unit tests
+
+# Builds the daemon (no GUI) from the pinned depends/ set and runs `make check`.
+# Failures do NOT fail the job on purpose: the full log is uploaded as an artifact
+# so every failing test can be classified (consensus, network, wallet, outdated test)
+# instead of being hidden. Tests are never disabled here.
+
+on:
+  push:
+    branches: ['dev/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  MAKEJOBS: "-j4"
+  DEBIAN_FRONTEND: noninteractive
+
+jobs:
+  check:
+    name: make check (x86_64-linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    container:
+      image: ubuntu:20.04
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Install base packages
+        run: |
+          ln -snf /usr/share/zoneinfo/Etc/UTC /etc/localtime
+          echo Etc/UTC > /etc/timezone
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            build-essential libtool autotools-dev automake pkg-config bsdmainutils \
+            curl ca-certificates rsync git procps bison patch xz-utils bzip2 file \
+            python3 python3-pip python3-setuptools python3-wheel
+
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Cache depends sources
+        uses: actions/cache@v5
+        with:
+          path: depends/sources
+          key: depends-sources-${{ hashFiles('depends/packages/*.mk') }}
+          restore-keys: depends-sources-
+
+      - name: Cache depends build
+        uses: actions/cache@v5
+        with:
+          path: depends/built
+          key: depends-built-tests-${{ hashFiles('depends/packages/*.mk', 'depends/patches/**', 'depends/hosts/*.mk', 'depends/builders/*.mk', 'depends/Makefile', 'depends/funcs.mk') }}
+
+      - name: Build depends
+        run: make $MAKEJOBS -C depends HOST=x86_64-pc-linux-gnu NO_QT=1
+
+      - name: Configure
+        run: |
+          ./autogen.sh
+          ./configure --prefix="$PWD/depends/x86_64-pc-linux-gnu" --with-gui=no \
+            --enable-tests --disable-bench || { cat config.log; exit 1; }
+
+      - name: Build
+        run: make $MAKEJOBS
+
+      - name: make check (log kept, result classified later)
+        continue-on-error: true
+        run: |
+          set +e
+          make check -k 2>&1 | tee make-check.log
+          echo "exit code of make check: ${PIPESTATUS[0]}" | tee -a make-check.log
+          find . -name 'test-suite.log' -o -name '*.trs' | head -50
+
+      - name: Upload test logs
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: make-check-logs
+          path: |
+            make-check.log
+            **/test-suite.log
+            **/*.log
+          if-no-files-found: warn
