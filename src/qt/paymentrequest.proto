@@ -2,9 +2,7 @@
 // Simple Flopcoin Payment Protocol messages
 // Derived from the Bitcoin Payment Protocol
 //
-// Use fields 100+ for extensions;
-// to avoid conflicts, register extensions via pull-req at:
-// https://github.com/FlopcoinNetwork/dips
+// Use fields 100+ for extensions.
 //
 
 syntax = "proto2";
